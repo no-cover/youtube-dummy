@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<widget xmlns:tizen="http://tizen.org/ns/widgets" xmlns="http://www.w3.org/ns/widgets" id="http://yourdomain/AppManifest" version="1.0.0" viewmodes="maximized">
+    <access origin="*" subdomains="true"></access>
+    <tizen:app-control>
+        <tizen:src name="index.html" reload="disable"/>
+        <tizen:operation name="http://tizen.org/appcontrol/operation/default"/>
+        <tizen:uri name=""/>
+		<tizen:mime name=""/>
+    </tizen:app-control>
+    <tizen:application id="RLG7q8qF4a.dummy" package="RLG7q8qF4a" required_version="2.4" launch_mode="single"/>
+    <content src="index.html"/>
+    <feature name="http://tizen.org/feature/screen.size.all"/>
+    <icon src="icon.png"/>
+    <tizen:metadata key="http://samsung.com/tv/metadata/floating.navigation" value="false"/>
+    <tizen:metadata key="http://samsung.com/tv/metadata/use.game.mode" value="true"/>
+    <tizen:metadata key="http://samsung.com/tv/metadata/use.uwe" value="true"/>
+    <tizen:metadata key="http://samsung.com/tv/metadata/no_use_process_pool" value="true"/>
+    <tizen:metadata key="multiview_support" value="true"/>
+    <tizen:metadata key="multiview_min_resource" value="FHD+"/>
+    <tizen:metadata key="http://samsung.com/tv/metadata/html5.4k.support" value="true"/>
+    <tizen:metadata key="http://samsung.com/tv/metadata/prelaunch.support" value="NotSupportSuspendDelay"/>
+    <tizen:metadata key="http://samsung.com/tv/metadata/microphone.support" value="1"/>
+    <tizen:metadata key="http://samsung.com/tv/metadata/microphone.area" value="open"/>
+    <tizen:metadata key="http://samsung.com/tv/metadata/register.keygrab.mode.special" value="true"/>
+    <tizen:metadata key="http://samsung.com/tv/metadata/keyrouter.long.press" value="true"/>
+    <tizen:metadata key="http://samsung.com/tv/metadata/waitingscreen.type" value="notitle"/>
+    <tizen:metadata key="http://samsung.com/tv/metadata/force.loadDefaultURI" value="true"/>
+    <tizen:metadata key="http://samsung.com/tv/metadata/pillarbox/type" value="default"/>
+    <tizen:metadata key="http://tizen.org/metadata/app_ui_type/base_screen_resolution" value="max,hd"/>
+    <tizen:metadata key="http://samsung.com/tv/metadata/application/watchdog.set" value="disable"/>
+    <tizen:metadata key="http://samsung.com/tv/metadata/category" value="media"/>
+    <tizen:metadata key="http://tizen.org/metadata/support-mode/standalone" value="true"/>
+    <name>dummy</name>
+    <tizen:privilege name="http://tizen.org/privilege/internet"/>
+    <tizen:privilege name="http://developer.samsung.com/privilege/network.public"/>
+    <tizen:privilege name="http://tizen.org/privilege/tv.inputdevice"/>
+    <tizen:privilege name="http://tizen.org/privilege/recorder"/>
+    <tizen:privilege name="http://tizen.org/privilege/mediacapture"/>
+    <tizen:privilege name="http://tizen.org/privilege/unlimitedstorage"/>
+    <tizen:privilege name="http://tizen.org/privilege/application.launch"/>
+    <tizen:profile name="tv-samsung"/>
+    <tizen:setting screen-orientation="landscape" context-menu="enable" background-support="disable" encryption="disable" install-location="auto" nodisplay="false" sound-mode="shared"  hwkey-event="enable"/>
+</widget>

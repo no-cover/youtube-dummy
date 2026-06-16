@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html bgcolor="black">
+
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>loader</title>
+    </head>
+
+    <body></body>
+
+    <script>
+        var app = null;
+        var hash = '/';
+
+        function doThing() {
+            try {
+                app.eval(`
+                    tizen.tvinputdevice.registerKey('Exit');
+            
+                    document.addEventListener('keydown', function(evt) {
+
+                        if (evt.keyCode === 10182) window.opener.postMessage({action: 'exit'}, '*');
+                    
+                    });
+                    
+                    import('https://cdn.jsdelivr.net/npm/@foxreis/tizentube/dist/userScript.min.js');
+                `);
+            } catch (_) {}
+        }
+
+        setInterval(function() {
+
+            try { if (app.tizen === undefined) reload(); } catch (_) {}
+
+        }, 1500);
+
+        window.onclick = function () {
+
+            app = window.open(
+                'https://www.youtube.com/tv#' + hash,
+                'app',
+                'scrollbars=no,resizable=no,status=no,location=no,toolbar=no,menubar=no'
+            );
+
+            app.addEventListener('load', function() {
+                doThing();
+            });
+        };
+
+        function run() {
+            setTimeout(function() {
+                document.body.click(hash);
+            }, 50);
+        }
+        
+        function exit() {
+
+            try { app.close(); } catch (_) {}
+
+            setTimeout(function() {
+                tizen.application.getCurrentApplication().exit();
+            }, 150);
+
+        }
+
+        function reload() {
+            try { app.close(); } catch (_) {}
+            run();
+        }
+
+        run();
+
+        window.addEventListener('message', function(evt) {
+            if (evt.data.action && evt.data.action === 'exit') {
+                exit();
+            }
+        });
+    </script>
+
+</html>
