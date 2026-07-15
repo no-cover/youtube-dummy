@@ -15,17 +15,46 @@
 
         function doThing() {
             try {
-                app.eval(`
-                    tizen.tvinputdevice.registerKey('Exit');
-            
-                    document.addEventListener('keydown', function(evt) {
+                fetch('https://www.youtube.com/tv')
+                    .then(function (res) {
+                        return res.text();
+                    })
+                    .then(function (html) {
 
-                        if (evt.keyCode === 10182) window.opener.postMessage({action: 'exit'}, '*');
-                    
-                    });
-                    
-                    import('https://cdn.jsdelivr.net/npm/@foxreis/tizentube/dist/userScript.min.js');
-                `);
+                        var parser = new DOMParser();
+                        var parsed = parser.parseFromString(html, 'text/html');
+
+                        var script = parsed.createElement('script');
+
+                        script.textContent = `
+                            history.replaceState({}, '', 'https://www.youtube.com/tv#${hash}');
+
+                            tizen.tvinputdevice.registerKey('Exit');
+            
+                            document.addEventListener('keydown', function(evt) {
+
+                                if (evt.keyCode === 10182) window.opener.postMessage({action: 'exit'}, '*');
+                            
+                            });
+                        `;
+
+                        parsed.head.appendChild(script);
+
+                        var module = parsed.createElement('script');
+                        module.type = 'module';
+
+                        module.textContent = `
+                            import('https://cdn.jsdelivr.net/npm/@foxreis/tizentube/dist/userScript.min.js')
+                        `;
+
+                        parsed.head.appendChild(module);
+
+                        app.document.open();
+                        app.document.write(new XMLSerializer().serializeToString(parsed.doctype) + parsed.documentElement.outerHTML);
+                        app.document.close();
+
+                    })
+
             } catch (_) {}
         }
 
@@ -35,17 +64,15 @@
 
         }, 1500);
 
-        window.onclick = function () {
+        window.onclick = function() {
 
             app = window.open(
-                'https://www.youtube.com/tv#' + hash,
+                'about:blank',
                 'app',
                 'scrollbars=no,resizable=no,status=no,location=no,toolbar=no,menubar=no'
             );
-
-            app.addEventListener('load', function() {
-                doThing();
-            });
+        
+            doThing();
         };
 
         function run() {
